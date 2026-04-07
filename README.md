@@ -1,70 +1,64 @@
-# Getting Started with Create React App
+# Job Portal Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modular React frontend for the **AI-powered Job Portal**, featuring role-based dashboards for recruiters and candidates. Built with professional polish, scalable structure, and recruiter-grade UX.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+##  Features
+- **Authentication**: JWT-based login & registration with role-based routing.
+- **Recruiter Dashboard**:
+  - Post jobs
+  - View candidate applications with AI fit scores
+  - Analytics charts for missing skills & average scores
+- **Candidate Dashboard**:
+  - Upload resumes
+  - Get AI-powered fit scores against jobs
+  - Track application history with recommendations
+- **Protected Routes**: Role-based access control using `PrivateRoute` & `ProtectedRoute`.
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+##  Tech Stack
+- **Frontend**: React.js, React Router, Axios
+- **UI**: Chart.js / Recharts, Material-UI or Tailwind CSS (optional)
+- **Backend**: Django REST API (separate repo)
+- **AI/ML**: spaCy, scikit-learn, TF-IDF scoring (integrated via backend)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## 📂 Project Structure
+src/
+├── components/
+│    ├── RecruiterDashboard.js
+│    ├── CandidateDashboard.js
+│    ├── Login.js
+│    ├── Register.js
+│    ├── ProtectedRoute.js
+│    └── PrivateRoute.js
+├── App.js
+└── index.js
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Code
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Setup Instructions
+1. Clone the repo:
+   ```bash
+   git clone https://github.com/<your-username>/job-portal-frontend.git
+   cd job-portal-frontend
+Install dependencies:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+bash
+npm install
+Start development server:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+bash
+npm start
+Ensure backend (Django REST API) is running at http://127.0.0.1:8000.
 
-### `npm run eject`
+Environment Variables
+Create a .env file in the root:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Code
+REACT_APP_API_URL=http://127.0.0.1:8000
